@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart & Nails Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary: #fff1f2;
+            --accent: #fb7185; 
+            --dark: #4c0519;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
+        body { background-color: var(--primary); color: var(--dark); line-height: 1.6; }
+
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed; top: 0; width: 100%;
+            display: flex; justify-content: center; padding: 15px 0;
+            z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        nav a { margin: 0 15px; text-decoration: none; color: var(--dark); font-weight: 600; font-size: 0.9rem; }
+
+        .page { display: none; padding: 120px 20px 60px; max-width: 1000px; margin: 0 auto; animation: fadeIn 0.5s; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .logo-heart { font-size: 100px; color: var(--accent); text-align: center; display: block; }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--accent); text-align: center; }
+
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin: 30px 0; }
+        .menu-item { background: var(--white); padding: 30px; border-radius: 25px; text-align: center; border: 1px solid #ffe4e6; }
+        .price { font-weight: 600; font-size: 1.5rem; color: #881337; }
+
+        .card { background: var(--white); padding: 40px; border-radius: 35px; box-shadow: 0 15px 40px rgba(0,0,0,0.05); max-width: 600px; margin: 0 auto; }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        label { font-weight: 600; font-size: 0.95rem; display: block; margin-bottom: 8px; }
+        input, select { width: 100%; padding: 14px; border-radius: 15px; border: 1px solid #fb718533; font-size: 1rem; }
+        
+        .btn {
+            background: var(--accent); color: white; border: none;
+            padding: 16px 35px; border-radius: 50px; cursor: pointer; width: 100%; font-size: 1.1rem; font-weight: 600;
+            margin-top: 15px; transition: 0.3s;
+        }
+        .btn:hover { background: #e11d48; }
+        .btn-outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+
+        .ticket-box {
+            background: white; padding: 30px; border-radius: 25px; border: 3px dashed var(--accent);
+            max-width: 450px; margin: 0 auto 30px; text-align: center; position: relative;
+        }
+        .ticket-row { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #f9f9f9; font-size: 0.95rem; padding-bottom: 5px; }
+        #preview-img-ticket { width: 100%; max-height: 250px; object-fit: contain; margin-top: 20px; border-radius: 15px; border: 1px solid #eee; display: none; }
+
+        footer { text-align: center; padding: 60px 20px; color: #b5838d; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#" onclick="showPage('home')">หน้าแรก</a>
+    <a href="#" onclick="showPage('services')">เมนูบริการ</a>
+    <a href="#" onclick="showPage('booking')">จองคิว</a>
+</nav>
+
+<section id="home" class="page active">
+    <div style="text-align: center;">
+        <span class="logo-heart">♥</span>
+        <h1 class="hero-title">Heart & Nails</h1>
+        <p style="color: #999; font-size: 1.2rem; margin-bottom: 40px;">ปลายนิ้วสวย เริ่มต้นที่ความใส่ใจ</p>
+        <button class="btn" onclick="showPage('booking')" style="width: auto;">จองคิวออนไลน์ตอนนี้</button>
+    </div>
+</section>
+
+<section id="services" class="page">
+    <h2 style="text-align: center; font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 40px;">เมนูบริการของเรา</h2>
+    <div class="menu-grid">
+        <div class="menu-item"><h3>ถอดสีเจล</h3><p>ล้างสีเจลเดิมอย่างถนอม</p><p class="price">฿50</p></div>
+        <div class="menu-item"><h3>ทาสีเจลพื้นฐาน</h3><p>ไม่จำกัดสี</p><p class="price">฿250</p></div>
+        <div class="menu-item"><h3>ต่อเล็บ PVC</h3><p>กาวเจลพรีเมียม</p><p class="price">฿450</p></div>
+        <div class="menu-item"><h3>ต่อเล็บ Gel/Poly</h3><p>ทรงสวยเป็นธรรมชาติ</p><p class="price">฿800</p></div>
+        <div class="menu-item"><h3>งานเพ้นท์ Art</h3><p>วาดลาย/ติดอะไหล่</p><p class="price">เริ่ม ฿400</p></div>
+    </div>
+    <div style="text-align: center;"><button class="btn" onclick="showPage('booking')" style="width: auto;">ไปหน้าจองคิว</button></div>
+</section>
+
+<section id="booking" class="page">
+    <div class="card">
+        <h2 style="text-align: center; margin-bottom: 30px;">ข้อมูลการนัดหมาย</h2>
+        <form id="bookingForm">
+            <div class="form-group">
+                <label>ชื่อลูกค้า *</label>
+                <input type="text" id="cust_name" placeholder="ชื่อ-นามสกุล" required>
+            </div>
+            <div class="form-group">
+                <label>เบอร์โทรศัพท์ *</label>
+                <input type="tel" id="cust_phone" placeholder="ระบุเบอร์โทร 10 หลัก" pattern="[0-9]{10}" required>
+            </div>
+            <div class="form-group">
+                <label>บริการที่ต้องการ *</label>
+                <select id="main_service" required>
+                    <option value="" disabled selected>-- เลือกบริการ --</option>
+                    <option value="ถอดสีเจล">ถอดสีเจล (฿50)</option>
+                    <option value="ทาสีเจลพื้นฐาน">ทาสีเจลพื้นฐาน (฿250)</option>
+                    <option value="ต่อเล็บ PVC">ต่อเล็บ PVC (฿450)</option>
+                    <option value="ต่อเล็บ Gel/Poly">ต่อเล็บ Gel/Poly (฿800)</option>
+                    <option value="เพ้นท์ลาย/ติดอะไหล่">เพ้นท์ลาย/ติดอะไหล่ (เริ่ม ฿400)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>ระบุลายเพิ่มเติม (ถ้ามี)</label>
+                <input type="text" id="nail_style" placeholder="เช่น สีพื้นชมพู, ลายลูกแก้ว">
+            </div>
+            <div class="form-group">
+                <label>วันที่ (จันทร์ - ศุกร์) *</label>
+                <input type="date" id="book_date" required>
+            </div>
+            <div class="form-group">
+                <label>เวลา (09:00 - 20:00) *</label>
+                <select id="book_time" required></select>
+            </div>
+            <div class="form-group">
+                <label>แนบรูปลายเล็บตัวอย่าง (ไม่จำเป็น)</label>
+                <input type="file" id="nail_img" accept="image/*">
+            </div>
+            <button type="submit" class="btn">ยืนยันข้อมูลและสร้างบัตรคิว</button>
+        </form>
+    </div>
+</section>
+
+<section id="success" class="page">
+    <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+        <h2 style="margin-bottom: 10px;">จองคิวสำเร็จ!</h2>
+        <p style="color: #666; margin-bottom: 30px;">กรุณาดาวน์โหลดบัตรคิวเพื่อยื่นที่ร้าน</p>
+
+        <div id="ticket-capture" class="ticket-box">
+            <h2 style="color:var(--accent); font-family: 'Playfair Display', serif; margin-bottom: 20px;">HEART & NAILS</h2>
+            <div class="ticket-row"><span>ชื่อผู้จอง:</span> <b id="res_name"></b></div>
+            <div class="ticket-row"><span>เบอร์โทร:</span> <b id="res_phone"></b></div>
+            <div class="ticket-row"><span>บริการ:</span> <b id="res_service"></b></div>
+            <div class="ticket-row"><span>รายละเอียด:</span> <b id="res_style"></b></div>
+            <div class="ticket-row"><span>นัดหมาย:</span> <b id="res_dt"></b></div>
+            <img id="preview-img-ticket">
+        </div>
+
+        <button onclick="downloadTicket()" class="btn">⬇ ดาวน์โหลดบัตรคิวเป็นรูปภาพ</button>
+        <button onclick="showPage('home')" class="btn btn-outline" style="margin-top: 10px; border:2px solid #fb7185; color:#fb7185;">กลับหน้าหลัก</button>
+    </div>
+</section>
+
+<footer>&copy; 2026 Heart & Nails Studio | จันทร์ - ศุกร์ 09:00 - 20:00</footer>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const timeDropdown = document.getElementById('book_time');
+    for(let i=9; i<=20; i++) {
+        let hr = i < 10 ? '0'+i : i;
+        timeDropdown.add(new Option(`${hr}:00 น.`, `${hr}:00`));
+    }
+
+    const dateInput = document.getElementById('book_date');
+    dateInput.min = new Date().toISOString().split('T')[0];
+    dateInput.onchange = function() {
+        if([0, 6].includes(new Date(this.value).getUTCDay())) {
+            alert('ร้านเปิดให้บริการเฉพาะวันจันทร์-ศุกร์ค่ะ'); this.value = '';
+        }
+    };
+
+    document.getElementById('bookingForm').onsubmit = function(e) {
+        e.preventDefault();
+        document.getElementById('res_name').innerText = document.getElementById('cust_name').value;
+        document.getElementById('res_phone').innerText = document.getElementById('cust_phone').value;
+        document.getElementById('res_service').innerText = document.getElementById('main_service').value;
+        document.getElementById('res_style').innerText = document.getElementById('nail_style').value || 'ไม่ได้ระบุ';
+        document.getElementById('res_dt').innerText = document.getElementById('book_date').value + " / " + document.getElementById('book_time').value + " น.";
+        
+        const file = document.getElementById('nail_img').files[0];
+        const preview = document.getElementById('preview-img-ticket');
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) { preview.src = e.target.result; preview.style.display = 'block'; showPage('success'); };
+            reader.readAsDataURL(file);
+        } else { preview.style.display = 'none'; showPage('success'); }
+    };
+
+    function downloadTicket() {
+        html2canvas(document.getElementById('ticket-capture'), { backgroundColor: '#ffffff', scale: 2 }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = 'Nail-Booking-Ticket.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+    }
+</script>
+</body>
+</html>
